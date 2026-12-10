@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aniversario 💕</title>
+
+  <!-- Fuentes de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="Stickers/corazon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Aniversario 💕">
+  <meta property="og:description" content="Un contador especial, lleno de amor y Snoopy 💖">
+  <meta property="og:image" content="https://alejandronajera2008.github.io/Aniversario/Stickers/fondo.jpeg">
+  <meta property="og:url" content="https://alejandronajera2008.github.io/Aniversario/">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aniversario 💕">
+  <meta name="twitter:description" content="Un contador especial, lleno de amor y Snoopy 💖">
+  <meta name="twitter:image" content="https://alejandronajera2008.github.io/Aniversario/Stickers/fondo.jpeg">
+
+  <link rel="stylesheet" href="contador.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="title">Aniversario <span class="heart-beat">💗</span></h1>
+    <p class="subtitle">Contador de amor desde el 21 de junio de 2025</p>
+    
+    <!-- Contador actualizado -->
+    <div class="counter-container">
+      <div class="counter-item" id="item-years" style="display: none;">
+        <span class="counter-number" id="years">0</span>
+        <span class="counter-label" id="label-years">Años</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="months">0</span>
+        <span class="counter-label" id="label-months">Meses</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="days">0</span>
+        <span class="counter-label" id="label-days">Días</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="hours">0</span>
+        <span class="counter-label" id="label-hours">Horas</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="minutes">0</span>
+        <span class="counter-label" id="label-minutes">Minutos</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="seconds">0</span>
+        <span class="counter-label" id="label-seconds">Segundos</span>
+      </div>
+    </div>
+
+    <!-- Texto dinámico -->
+    <div class="date-info">
+      <p id="weeks-text"></p>
+      <p id="current-date"></p>
+      <p id="extra-text" class="love-text">Te amo conchota 💕</p>
+    </div>
+  </div>
+
+  <!-- Stickers decorativos -->
+  <img src="Stickers/Snoopy1.png" class="sticker top-left rotate-left" alt="Snoopy">
+  <img src="Stickers/Snoopy2.png" class="sticker top-right rotate-right" alt="Snoopy">
+  <img src="Stickers/Snoopy4.png" class="sticker bottom-center rotate-left" alt="Snoopy">
+  <img src="Stickers/Snoopy5.png" class="sticker bottom-left" alt="Snoopy">
+  <img src="Stickers/Snoopy6.png" class="sticker bottom-right rotate-left" alt="Snoopy">
+  <img src="Stickers/Snoopy7.png" class="sticker center-left rotate-right" alt="Snoopy">
+  <img src="Stickers/Snoopy8.png" class="sticker center-right rotate-left" alt="Snoopy">
+  <img src="Stickers/Snoopy9.png" class="sticker top-center" alt="Snoopy">
+
+  <!-- Corazones flotantes -->
+  <div class="hearts">
+    <img src="Stickers/corazon.png" class="heart" style="left:10%; animation-delay:0s;">
+    <img src="Stickers/corazon.png" class="heart" style="left:25%; animation-delay:2s; width:20px;">
+    <img src="Stickers/corazon.png" class="heart" style="left:40%; animation-delay:4s;">
+    <img src="Stickers/corazon.png" class="heart" style="left:60%; animation-delay:1s; width:25px;">
+    <img src="Stickers/corazon.png" class="heart" style="left:75%; animation-delay:3s;">
+    <img src="Stickers/corazon.png" class="heart" style="left:90%; animation-delay:5s; width:18px;">
+  </div>
+
+  <script>
+    function getLabel(count, singular, plural) {
+      return count === 1 ? singular : plural;
+    }
+
+    function updateCounter() {
+      const startDate = new Date('2025-06-21T00:00:00'); 
+      const now = new Date();
+
+      // Cálculo preciso de tiempo transcurrido
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+      let hours = now.getHours() - startDate.getHours();
+      let minutes = now.getMinutes() - startDate.getMinutes();
+      let seconds = now.getSeconds() - startDate.getSeconds();
+
+      // Ajuste de segundos y minutos
+      if (seconds < 0) { seconds += 60; minutes--; }
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+      
+      // Ajuste de días (tomando el último día del mes anterior)
+      if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+      }
+      
+      // Ajuste de meses y años
+      if (months < 0) { months += 12; years--; }
+
+      // Mostrar u ocultar el bloque de años
+      const yearsItem = document.getElementById('item-years');
+      if (years > 0) {
+        yearsItem.style.display = 'flex';
+        document.getElementById('years').textContent = years;
+        document.getElementById('label-years').textContent = getLabel(years, 'Año', 'Años');
+      } else {
+        yearsItem.style.display = 'none';
+      }
+
+      // Actualizar números
+      document.getElementById('months').textContent = months;
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
+
+      // Actualizar etiquetas (Singular/Plural)
+      document.getElementById('label-months').textContent = getLabel(months, 'Mes', 'Meses');
+      document.getElementById('label-days').textContent = getLabel(days, 'Día', 'Días');
+      document.getElementById('label-hours').textContent = getLabel(hours, 'Hora', 'Horas');
+      document.getElementById('label-minutes').textContent = getLabel(minutes, 'Minuto', 'Minutos');
+      document.getElementById('label-seconds').textContent = getLabel(seconds, 'Segundo', 'Segundos');
+
+      // Texto dinámico de semanas para el próximo mes
+      const nextMonthDate = new Date(now.getFullYear(), now.getMonth() + 1, startDate.getDate());
+      // Si la fecha de aniversario ya pasó este mes, el próximo es el mes siguiente
+      if (now.getDate() >= startDate.getDate()) {
+         nextMonthDate.setMonth(nextMonthDate.getMonth() + 1);
+      }
+      
+      const diffToNextMonth = nextMonthDate - now;
+      const daysToNext = Math.ceil(diffToNextMonth / (1000 * 60 * 60 * 24));
+      
+      let text = "";
+      if (daysToNext === 1) {
+        text = "¡Mañana cumplimos un mes más! 🎉💕";
+      } else if (daysToNext === 0) {
+        text = "¡Hoy cumplimos un mes más! 🎉💕";
+      } else {
+        const weeks = Math.floor(daysToNext / 7);
+        const restDays = daysToNext % 7;
+        if (weeks > 0 && restDays > 0) {
+          text = `Faltan ${weeks} semanas y ${restDays} días para cumplir un mes más 💞`;
+        } else if (weeks > 0) {
+          text = `Faltan ${weeks} semanas para cumplir un mes más 💞`;
+        } else {
+          text = `Faltan ${restDays} días para cumplir un mes más 💞`;
+        }
+      }
+      document.getElementById("weeks-text").textContent = text;
+
+      // Fecha y hora actual
+      const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById('current-date').textContent = 'Momento actual: ' + now.toLocaleString('es-ES', options);
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
