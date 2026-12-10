@@ -90,97 +90,110 @@
     <img src="Stickers/corazon.png" class="heart" style="left:90%; animation-delay:5s; width:18px;">
   </div>
 
-  <script>
-    function getLabel(count, singular, plural) {
-      return count === 1 ? singular : plural;
+ <script>
+  function getLabel(count, singular, plural) {
+    return count === 1 ? singular : plural;
+  }
+
+  function updateCounter() {
+    const startDate = new Date('2025-06-21T00:00:00');
+    const now = new Date();
+
+    // ===============================
+    // Cálculo de AÑOS, MESES, DÍAS, HORAS, MIN, SEG transcurridos
+    // ===============================
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+    let hours = now.getHours() - startDate.getHours();
+    let minutes = now.getMinutes() - startDate.getMinutes();
+    let seconds = now.getSeconds() - startDate.getSeconds();
+
+    if (seconds < 0) { seconds += 60; minutes--; }
+    if (minutes < 0) { minutes += 60; hours--; }
+    if (hours < 0) { hours += 24; days--; }
+
+    if (days < 0) {
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      days += prevMonth.getDate();
+      months--;
+    }
+    if (months < 0) { months += 12; years--; }
+
+    // Mostrar u ocultar bloque de años
+    const yearsItem = document.getElementById('item-years');
+    if (years > 0) {
+      yearsItem.style.display = 'flex';
+      document.getElementById('years').textContent = years;
+      document.getElementById('label-years').textContent = getLabel(years, 'Año', 'Años');
+    } else {
+      yearsItem.style.display = 'none';
     }
 
-    function updateCounter() {
-      const startDate = new Date('2025-06-21T00:00:00'); 
-      const now = new Date();
+    // Actualizar números
+    document.getElementById('months').textContent = months;
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = hours;
+    document.getElementById('minutes').textContent = minutes;
+    document.getElementById('seconds').textContent = seconds;
 
-      // Cálculo preciso de tiempo transcurrido
-      let years = now.getFullYear() - startDate.getFullYear();
-      let months = now.getMonth() - startDate.getMonth();
-      let days = now.getDate() - startDate.getDate();
-      let hours = now.getHours() - startDate.getHours();
-      let minutes = now.getMinutes() - startDate.getMinutes();
-      let seconds = now.getSeconds() - startDate.getSeconds();
+    // Actualizar etiquetas (Singular/Plural)
+    document.getElementById('label-months').textContent = getLabel(months, 'Mes', 'Meses');
+    document.getElementById('label-days').textContent = getLabel(days, 'Día', 'Días');
+    document.getElementById('label-hours').textContent = getLabel(hours, 'Hora', 'Horas');
+    document.getElementById('label-minutes').textContent = getLabel(minutes, 'Minuto', 'Minutos');
+    document.getElementById('label-seconds').textContent = getLabel(seconds, 'Segundo', 'Segundos');
 
-      // Ajuste de segundos y minutos
-      if (seconds < 0) { seconds += 60; minutes--; }
-      if (minutes < 0) { minutes += 60; hours--; }
-      if (hours < 0) { hours += 24; days--; }
-      
-      // Ajuste de días (tomando el último día del mes anterior)
-      if (days < 0) {
-        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-        days += prevMonth.getDate();
-        months--;
-      }
-      
-      // Ajuste de meses y años
-      if (months < 0) { months += 12; years--; }
+    // ===============================
+    // Texto dinámico: cuánto falta para el próximo aniversario MENSUAL
+    // ===============================
+    const day = startDate.getDate(); // 21
 
-      // Mostrar u ocultar el bloque de años
-      const yearsItem = document.getElementById('item-years');
-      if (years > 0) {
-        yearsItem.style.display = 'flex';
-        document.getElementById('years').textContent = years;
-        document.getElementById('label-years').textContent = getLabel(years, 'Año', 'Años');
-      } else {
-        yearsItem.style.display = 'none';
-      }
+    // Fecha del aniversario de ESTE mes (a las 00:00)
+    const nextAnniversary = new Date(now.getFullYear(), now.getMonth(), day);
 
-      // Actualizar números
-      document.getElementById('months').textContent = months;
-      document.getElementById('days').textContent = days;
-      document.getElementById('hours').textContent = hours;
-      document.getElementById('minutes').textContent = minutes;
-      document.getElementById('seconds').textContent = seconds;
+    // Comparamos solo la fecha (sin horas) para saber si ya pasó
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-      // Actualizar etiquetas (Singular/Plural)
-      document.getElementById('label-months').textContent = getLabel(months, 'Mes', 'Meses');
-      document.getElementById('label-days').textContent = getLabel(days, 'Día', 'Días');
-      document.getElementById('label-hours').textContent = getLabel(hours, 'Hora', 'Horas');
-      document.getElementById('label-minutes').textContent = getLabel(minutes, 'Minuto', 'Minutos');
-      document.getElementById('label-seconds').textContent = getLabel(seconds, 'Segundo', 'Segundos');
-
-      // Texto dinámico de semanas para el próximo mes
-      const nextMonthDate = new Date(now.getFullYear(), now.getMonth() + 1, startDate.getDate());
-      // Si la fecha de aniversario ya pasó este mes, el próximo es el mes siguiente
-      if (now.getDate() >= startDate.getDate()) {
-         nextMonthDate.setMonth(nextMonthDate.getMonth() + 1);
-      }
-      
-      const diffToNextMonth = nextMonthDate - now;
-      const daysToNext = Math.ceil(diffToNextMonth / (1000 * 60 * 60 * 24));
-      
-      let text = "";
-      if (daysToNext === 1) {
-        text = "¡Mañana cumplimos un mes más! 🎉💕";
-      } else if (daysToNext === 0) {
-        text = "¡Hoy cumplimos un mes más! 🎉💕";
-      } else {
-        const weeks = Math.floor(daysToNext / 7);
-        const restDays = daysToNext % 7;
-        if (weeks > 0 && restDays > 0) {
-          text = `Faltan ${weeks} semanas y ${restDays} días para cumplir un mes más 💞`;
-        } else if (weeks > 0) {
-          text = `Faltan ${weeks} semanas para cumplir un mes más 💞`;
-        } else {
-          text = `Faltan ${restDays} días para cumplir un mes más 💞`;
-        }
-      }
-      document.getElementById("weeks-text").textContent = text;
-
-      // Fecha y hora actual
-      const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-      document.getElementById('current-date').textContent = 'Momento actual: ' + now.toLocaleString('es-ES', options);
+    // Si hoy ya pasó el día del aniversario, el próximo es el mes siguiente
+    if (today > nextAnniversary) {
+      nextAnniversary.setMonth(nextAnniversary.getMonth() + 1);
     }
 
-    updateCounter();
-    setInterval(updateCounter, 1000);
-  </script>
+    const diffToNext = nextAnniversary - now;
+    const daysToNext = Math.max(0, Math.ceil(diffToNext / (1000 * 60 * 60 * 24)));
+
+    let text = "";
+    if (daysToNext === 0) {
+      text = "¡Hoy cumplimos un mes más! 🎉💕";
+    } else if (daysToNext === 1) {
+      text = "¡Mañana cumplimos un mes más! 🎉💕";
+    } else {
+      const weeks = Math.floor(daysToNext / 7);
+      const restDays = daysToNext % 7;
+      if (weeks > 0 && restDays > 0) {
+        text = `Faltan ${weeks} ${getLabel(weeks, 'semana', 'semanas')} y ${restDays} ${getLabel(restDays, 'día', 'días')} para cumplir un mes más 💞`;
+      } else if (weeks > 0) {
+        text = `Faltan ${weeks} ${getLabel(weeks, 'semana', 'semanas')} para cumplir un mes más 💞`;
+      } else {
+        text = `Faltan ${restDays} ${getLabel(restDays, 'día', 'días')} para cumplir un mes más 💞`;
+      }
+    }
+    document.getElementById("weeks-text").textContent = text;
+
+    // ===============================
+    // Fecha y hora actual
+    // ===============================
+    const options = {
+      year: 'numeric', month: 'long', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    };
+    document.getElementById('current-date').textContent =
+      'Momento actual: ' + now.toLocaleString('es-ES', options);
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 1000);
+</script>
 </body>
 </html>
